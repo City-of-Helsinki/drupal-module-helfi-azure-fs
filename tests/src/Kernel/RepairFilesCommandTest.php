@@ -45,7 +45,7 @@ class RepairFilesCommandTest extends FieldKernelTestBase {
 
     // The 'temporary://' stream wrapper points to the real system temporary
     // directory, which can contain a leftover file from a previous test run.
-    @unlink('temporary://file.txt');
+    @unlink('temporary://repair-files-test.txt');
   }
 
   /**
@@ -59,19 +59,19 @@ class RepairFilesCommandTest extends FieldKernelTestBase {
 
     // Local copy exists, but the file entity already points to a
     // 'temporary://' (Blob storage stand-in) URI that does not exist yet.
-    $fileSystem->saveData('data', 'public://file.txt');
+    $fileSystem->saveData('data', 'public://repair-files-test.txt');
     $file = $fileStorage->create([
-      'uri' => 'temporary://file.txt',
+      'uri' => 'temporary://repair-files-test.txt',
       'status' => FileInterface::STATUS_PERMANENT,
     ]);
     $file->save();
-    $this->assertFileDoesNotExist('temporary://file.txt');
+    $this->assertFileDoesNotExist('temporary://repair-files-test.txt');
 
     $command = RepairFilesCommand::create($this->container);
     $exitCode = $command->run(new ArrayInput([]), new NullOutput());
     $this->assertEquals(RepairFilesCommand::SUCCESS, $exitCode);
 
-    $this->assertFileExists('temporary://file.txt');
+    $this->assertFileExists('temporary://repair-files-test.txt');
   }
 
 }
