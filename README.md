@@ -79,9 +79,10 @@ You can find these values from your `local.settings.php` file. The test files ar
 
 ## Upgrading to 3.x
 
-Earlier versions used the [Flysystem](https://www.drupal.org/project/flysystem) module. It's still required until it's uninstalled everywhere, but either 2.x or 3.x works, so it doesn't have to be updated.
+Earlier versions used the [Flysystem](https://www.drupal.org/project/flysystem) module. This module conflicts with `drupal/flysystem`, so Composer removes it and it can't be installed again.
 
-- Run the database updates: `helfi_azure_fs_update_90401()` uninstalls the Flysystem module. Export the configuration afterwards, so the deployment doesn't reinstall it.
+- The Flysystem module must be uninstalled before updating to this version, while its code is still available. Update to 3.1.0 - 3.2.2 first and run the database updates: `helfi_azure_fs_update_90401()` uninstalls the Flysystem module. Export the configuration afterwards, so the deployment doesn't reinstall it.
+- Remove `drupal/flysystem` from your project's `composer.json`, if it requires it. Otherwise Composer can't update this module.
 - Replace `$settings['flysystem']['azure']` with `$settings['helfi_azure_fs']` in `settings.php`: move the `config` values and `public_url_base` to the top level. The Flysystem settings are no longer used, so the blob storage isn't enabled until this is done. Keep `$settings['file_additional_public_schemes'] = ['azure'];`.
 - The file URIs (`azure://...`) and the blob names don't change, so no files need to be migrated.
 
