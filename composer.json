@@ -12,6 +12,7 @@
         "drupal/coder": "^8.3"
     },
     "conflict": {
-        "drupal/core": "<11.0"
+        "drupal/core": "<11.0",
+        "drupal/flysystem": "*"
     }
 }
